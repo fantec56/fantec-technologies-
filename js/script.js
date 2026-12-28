@@ -1,56 +1,127 @@
-/* ==============================
-   FANTECHNOLOGIES WEBSITE
-   MAIN JAVASCRIPT
-============================== */
+/* =====================================
+FANTECHNOLOGIES
+WEBSITE INTERACTIVITY
+===================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // 1. WEBSITE LOADED
+// 1. AUTOMATIC COPYRIGHT YEAR
 
-    console.log(
-        "Welcome to Fantechnologies!"
-    );
+const year = document.getElementById("year");
 
-
-    // 2. AUTOMATIC FOOTER YEAR
-
-    const footerYear = document.querySelector(
-        "#year"
-    );
-
-    if (footerYear) {
-        footerYear.textContent =
-            new Date().getFullYear();
-    }
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
 
 
-    // 3. BACK TO TOP BUTTON
+// 2. MOBILE NAVIGATION
 
-    const backToTop = document.querySelector(
-        "#backToTop"
-    );
+const menuToggle = document.getElementById("menuToggle");
 
-    if (backToTop) {
+const navLinks = document.getElementById("navLinks");
 
-        window.addEventListener("scroll", function () {
+if (menuToggle && navLinks) {
 
-            if (window.scrollY > 300) {
-                backToTop.style.display = "block";
-            } else {
-                backToTop.style.display = "none";
+    menuToggle.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+        const isOpen = navLinks.classList.contains("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.innerHTML = isOpen ? "✕" : "☰";
+
+    });
+
+    // Close menu after selecting a link
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.innerHTML = "☰";
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+}
+
+
+// 3. BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 300) {
+
+            backToTop.style.display = "block";
+
+        } else {
+
+            backToTop.style.display = "none";
+
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+}
+
+
+// 4. SCROLL REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+    ".service-card, .section-title, .hero-content"
+);
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
             }
 
         });
 
-        backToTop.addEventListener("click", function () {
+    }, {
+        threshold: 0.15
+    });
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+    revealElements.forEach(function (element) {
 
-        });
+        observer.observe(element);
 
-    }
+    });
+
+}
+
+
+// 5. WEBSITE LOADED
+
+console.log("Fantechnologies website loaded successfully!");
 
 });
