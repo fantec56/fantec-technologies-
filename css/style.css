@@ -480,3 +480,110 @@ section {
         height: 220px;
     }
 }
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    background: var(--primary);
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.contact-info,
+.contact-form {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.contact-info h3,
+.contact-form h3 {
+    color: var(--accent);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.contact-info > p {
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 20px;
+}
+
+.contact-item strong {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.contact-item p {
+    color: var(--white);
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* CONTACT FORM */
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--secondary);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 8px;
+    color: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #a8b8c8;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+}
